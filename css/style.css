@@ -238,7 +238,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .navlink:focus-vis
 
 .hero-stats{
   position:relative; z-index:2;
-  display:grid; grid-template-columns:repeat(5,1fr);
+  display:grid; grid-template-columns:repeat(4,1fr);
   border-top:1px solid rgba(255,255,255,.18);
 }
 .hero-stats div{ padding:20px 28px; border-left:1px solid rgba(255,255,255,.14); }
@@ -320,7 +320,11 @@ section{ position:relative; }
   padding:30px; position:relative; overflow:hidden; min-height:380px;
   display:flex; flex-direction:column; justify-content:flex-end;
 }
-.mapa-svg{ position:absolute; inset:0; width:100%; height:100%; opacity:.9; }
+.mapa-panel::before{
+  content:""; position:absolute; inset:0; z-index:1;
+  background:linear-gradient(180deg,rgba(13,43,40,.04) 0%,rgba(13,43,40,.12) 42%,rgba(13,43,40,.95) 100%);
+}
+.mapa-imagen{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .mapa-panel .content{ position:relative; z-index:2; }
 .mapa-panel h3{ color:#fff; font-size:1.2rem; }
 .mapa-panel .coords{ font-size:.86rem; color:rgba(250,247,238,.8); margin-bottom:14px; }
@@ -439,6 +443,9 @@ section{ position:relative; }
 .t-item .t-month{ font-size:.74rem; text-transform:uppercase; letter-spacing:.06em; color:var(--barro); font-weight:700; margin-bottom:4px; }
 .t-item h4{ font-size:1rem; margin-bottom:4px; }
 .t-item p{ font-size:.86rem; color:var(--tinta-80); margin:0; }
+.timeline-media{ margin:14px 0 0; text-align:left; }
+.timeline-media img{ width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:2px; }
+.timeline-media figcaption{ margin-top:6px; color:var(--tinta-80); font-size:.72rem; line-height:1.4; }
 
 @media (min-width: 900px){
   .t-item{ width:50%; padding-left:0; padding-right:54px; }
@@ -552,9 +559,10 @@ section{ position:relative; }
 /* =========================================================
    Continuidad / presupuesto
    ========================================================= */
-.cont-wrap{ display:grid; grid-template-columns:1fr 1fr; gap:56px; }
+.cont-wrap{ display:grid; grid-template-columns:1fr; gap:56px; }
 @media (max-width:900px){ .cont-wrap{ grid-template-columns:1fr; } }
-.pasos-list{ counter-reset: paso; }
+.pasos-list{ counter-reset: paso; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:40px; }
+@media (max-width:900px){ .pasos-list{ grid-template-columns:1fr; } }
 .paso{
   display:flex; gap:16px; padding:16px 0; border-bottom:1px solid var(--linea);
 }
@@ -565,13 +573,6 @@ section{ position:relative; }
 }
 .paso .pn::before{ content: counter(paso); }
 .paso p{ margin:0; font-size:.92rem; }
-
-.presupuesto-table{ width:100%; border-collapse:collapse; font-size:.92rem; }
-.presupuesto-table th,.presupuesto-table td{ padding:12px 10px; border-bottom:1px solid var(--linea); text-align:left; }
-.presupuesto-table td:last-child, .presupuesto-table th:last-child{ text-align:right; }
-.presupuesto-table tfoot td{ font-weight:700; border-bottom:none; border-top:2px solid var(--tinta); }
-.budget-bar{ height:7px; border-radius:4px; background:var(--linea); margin-top:6px; overflow:hidden; }
-.budget-bar span{ display:block; height:100%; background:var(--agua); }
 
 /* =========================================================
    Anexos — accordion
