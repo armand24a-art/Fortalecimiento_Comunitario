@@ -174,15 +174,17 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .navlink:focus-vis
   padding-top: 110px;
   overflow:hidden;
   background:
-    radial-gradient(1100px 650px at 85% -10%, rgba(28,124,140,.55), transparent 60%),
-    linear-gradient(185deg, #0a211f 0%, var(--tinta) 45%, var(--laguna) 100%);
+    linear-gradient(90deg, rgba(10,33,31,.96) 0%, rgba(13,43,40,.78) 55%, rgba(13,43,40,.38) 100%),
+    linear-gradient(0deg, rgba(13,43,40,.78) 0%, transparent 52%),
+    url("../pptx_assets/ppt/title_bg.jpg") center 48% / cover no-repeat,
+    var(--tinta);
   color: var(--arena-suave);
 }
 .hero-scene{
   position:absolute; inset:0; z-index:0; pointer-events:none;
 }
 .hero-scene .blob{
-  position:absolute; border-radius:50%; filter:blur(50px); opacity:.5;
+  position:absolute; border-radius:50%; filter:blur(50px); opacity:.24;
   animation: drift 16s ease-in-out infinite;
 }
 .hero-scene .blob.b1{ width:420px; height:420px; background:var(--agua); top:-80px; right:-60px; }
@@ -335,6 +337,40 @@ section{ position:relative; }
   display:flex; gap:12px; font-size:.94rem; align-items:flex-start; color:var(--tinta-80);
 }
 .presiones li svg{ flex:none; margin-top:3px; }
+
+.territorio-fotos{ margin-top:76px; }
+.fotos-intro{
+  display:flex; justify-content:space-between; align-items:flex-end; gap:24px;
+  margin-bottom:24px;
+}
+.fotos-intro .kicker{ font-size:.82rem; letter-spacing:.03em; color:var(--agua); font-weight:600; margin-bottom:.5em; }
+.fotos-intro h3{ font-size:clamp(1.4rem,2.4vw,1.9rem); margin:0; }
+.fotos-intro p{ max-width:42ch; color:var(--tinta-80); margin:0; }
+.fotos-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.foto-card{
+  position:relative; min-height:300px; margin:0; overflow:hidden;
+  background:var(--tinta); border-radius:var(--radius);
+}
+.foto-card::after{
+  content:""; position:absolute; inset:35% 0 0;
+  background:linear-gradient(transparent,rgba(13,43,40,.88));
+}
+.foto-card img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  transition:transform .5s ease;
+}
+.foto-card:hover img{ transform:scale(1.04); }
+.foto-card figcaption{
+  position:absolute; z-index:1; right:22px; bottom:20px; left:22px;
+  display:flex; flex-direction:column; gap:5px; color:#fff;
+}
+.foto-card figcaption span{ color:var(--sol); font-size:.74rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; }
+.foto-card figcaption strong{ font-family:var(--serif); font-size:1.2rem; font-weight:600; }
+@media (max-width:760px){
+  .fotos-intro{ align-items:flex-start; flex-direction:column; }
+  .fotos-grid{ grid-template-columns:1fr; }
+  .foto-card{ min-height:260px; }
+}
 
 /* =========================================================
    Objetivos
